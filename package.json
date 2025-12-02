@@ -1,4 +1,12 @@
 {
+  "name": "hustler-xero-lms",
+  "version": "2.0.0",
+  "description": "Professional LMS Platform with Student Management",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node api/index.js",
+    "dev": "nodemon api/index.js"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.2",
@@ -8,6 +16,7 @@
     "express": "^5.1.0",
     "express-session": "^1.18.2",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.18.0"
+    "mongoose": "^8.18.0",
+    "nodemailer": "^6.9.7"
   }
 }

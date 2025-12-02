@@ -4,6 +4,7 @@ const studentModel = require("../models/studentModel")
 const courseModel = require("../models/courseModel");
 const isAuthenticated = require('../middlewares/auth');
 const bcrypt = require("bcryptjs");
+const { sendWelcomeEmail } = require('../utils/emailService');
 
 const router = express.Router();
 
@@ -27,10 +28,20 @@ router.post("/create-student", isAuthenticated, async function (req, res) {
     name,
     email,
     password: hashedPassword,
-    courseEnrolled: course
+    courseEnrolled: course,
+    isApproved: true, // Auto-approve admin-created students
+    isActive: true
   })
 
   await student.save();
+  
+  // Send welcome email (optional - won't break if email fails)
+  try {
+    await sendWelcomeEmail(email, name, password);
+  } catch (err) {
+    console.log('Email sending failed, but student created successfully');
+  }
+  
   res.redirect("/admin-panel")
 })
 

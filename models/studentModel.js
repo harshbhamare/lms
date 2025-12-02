@@ -17,7 +17,7 @@ const userSchema = new mongoose.Schema(
     },
 
     password: {
-      type: String, // ✅ Should be String, not "password"
+      type: String,
       required: true,
     },
 
@@ -35,6 +35,16 @@ const userSchema = new mongoose.Schema(
       },
     ],
     maxDevices: { type: Number, default: 2 },
+    
+    isApproved: {
+      type: Boolean,
+      default: false,
+    },
+    
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
   },
   { timestamps: true }
 );

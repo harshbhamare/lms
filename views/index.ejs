@@ -16,6 +16,12 @@
     <!-- Login Heading -->
     <h2 class="text-xl font-semibold mb-6">Login</h2>
 
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="bg-red-500 text-white p-3 rounded-lg mb-4 text-sm">
+        <%= error %>
+      </div>
+    <% } %>
+
     <!-- Login Form -->
     <form action="/login" method="POST" class="space-y-5 text-left">
       
@@ -53,6 +59,17 @@
         Login
       </button>
     </form>
+
+    <!-- Links -->
+    <div class="mt-4 text-center space-y-2">
+      <p class="text-sm">
+        <a href="/forgot-password" class="text-indigo-400 hover:text-indigo-300">Forgot Password?</a>
+      </p>
+      <p class="text-sm text-gray-400">
+        Don't have an account? 
+        <a href="/register" class="text-indigo-400 hover:text-indigo-300">Register here</a>
+      </p>
+    </div>
 
     <!-- Piracy Prevention Notice -->
     <p class="text-xs text-gray-400 mt-4">

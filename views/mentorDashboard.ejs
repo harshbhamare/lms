@@ -11,23 +11,37 @@
 <body class="bg-gray-50 dark:bg-gray-900 font-inter transition-colors duration-500">
 
   <!-- Header -->
-  <header class="bg-white dark:bg-gray-800 shadow-md p-6 flex justify-end items-center space-x-6">
-  <!-- Admin Panel Title -->
-  <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white">Admin Panel</h1>
+  <header class="bg-white dark:bg-gray-800 shadow-md p-6 flex justify-between items-center">
+    <!-- Admin Panel Title -->
+    <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white">Mentor Panel</h1>
 
-  <!-- Mentor Panel Button -->
-  <a href="/admin-panel" 
-     class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
-    admin Panel
-  </a>
+    <div class="flex items-center space-x-3">
+      <!-- Admin Panel Button -->
+      <a href="/admin-panel" 
+         class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+        Admin Panel
+      </a>
 
-  <!-- Theme Toggle Button -->
-  <button id="theme-toggle" 
-          class="p-3 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition">
-    <i class="fas fa-sun text-2xl hidden dark:block"></i>
-    <i class="fas fa-moon text-2xl block dark:hidden"></i>
-  </button>
-</header>
+      <!-- Student Management Button -->
+      <a href="/admin/students" 
+         class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+        Manage Students
+      </a>
+
+      <!-- Theme Toggle Button -->
+      <button id="theme-toggle" 
+              class="p-3 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+        <i class="fas fa-sun text-2xl hidden dark:block"></i>
+        <i class="fas fa-moon text-2xl block dark:hidden"></i>
+      </button>
+
+      <!-- Logout Button -->
+      <a href="/login-admin/logout" 
+         class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">
+        Logout
+      </a>
+    </div>
+  </header>
 
 
   <!-- Main Content -->

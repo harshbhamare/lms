@@ -5,7 +5,7 @@ const studentModel = require("../models/studentModel")
 const router = express.Router();
 
 router.get("/", async (req, res) => {
-  res.render("index");
+  res.render("index", { error: null });
 });
 
 router.post("/login", async (req, res) => {
@@ -14,12 +14,26 @@ router.post("/login", async (req, res) => {
 
     const enrolledStudent = await studentModel.findOne({ email });
     if (!enrolledStudent) {
-      return res.status(401).send("Invalid email or password");
+      return res.status(401).render("index", { error: "Invalid email or password" });
+    }
+
+    // Check if student is approved
+    if (!enrolledStudent.isApproved) {
+      return res.status(403).render("index", { 
+        error: "Your account is pending approval. Please wait for admin approval." 
+      });
+    }
+
+    // Check if student is active
+    if (!enrolledStudent.isActive) {
+      return res.status(403).render("index", { 
+        error: "Your account has been deactivated. Please contact admin." 
+      });
     }
 
     const isMatch = await bcrypt.compare(password, enrolledStudent.password);
     if (!isMatch) {
-      return res.status(401).send("Invalid email or password");
+      return res.status(401).render("index", { error: "Invalid email or password" });
     }
 
     const ip =
@@ -50,7 +64,7 @@ router.post("/login", async (req, res) => {
     res.redirect("/profile");
   } catch (err) {
     console.error("Login error:", err);
-    res.status(500).send("Server error");
+    res.status(500).render("index", { error: "Server error" });
   }
 });
 

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management | LMS Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- Header -->
+  <header class="w-full bg-white shadow-md p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold text-blue-700">Student Management</h1>
+    <div class="space-x-2">
+      <a href="/admin-panel" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">Admin Panel</a>
+      <a href="/mentor-panel" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Mentor Panel</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="p-6 max-w-7xl mx-auto">
+    
+    <div class="bg-white rounded-lg shadow-lg p-6">
+      <h2 class="text-2xl font-bold mb-6">All Students</h2>
+
+      <% if (students.length === 0) { %>
+        <p class="text-gray-500">No students registered yet.</p>
+      <% } else { %>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr class="bg-gray-200">
+                <th class="border p-3 text-left">Name</th>
+                <th class="border p-3 text-left">Email</th>
+                <th class="border p-3 text-left">Status</th>
+                <th class="border p-3 text-left">Enrolled Courses</th>
+                <th class="border p-3 text-left">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% students.forEach(student => { %>
+                <tr class="hover:bg-gray-50">
+                  <td class="border p-3"><%= student.name %></td>
+                  <td class="border p-3"><%= student.email %></td>
+                  <td class="border p-3">
+                    <% if (!student.isApproved) { %>
+                      <span class="bg-yellow-200 text-yellow-800 px-2 py-1 rounded text-xs">Pending Approval</span>
+                    <% } else if (!student.isActive) { %>
+                      <span class="bg-red-200 text-red-800 px-2 py-1 rounded text-xs">Inactive</span>
+                    <% } else { %>
+                      <span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs">Active</span>
+                    <% } %>
+                  </td>
+                  <td class="border p-3">
+                    <% if (student.courseEnrolled && student.courseEnrolled.length > 0) { %>
+                      <ul class="text-sm">
+                        <% student.courseEnrolled.forEach(course => { %>
+                          <li class="flex justify-between items-center mb-1">
+                            <span><%= course.title %></span>
+                            <form action="/admin/students/<%= student._id %>/remove-course" method="POST" class="inline">
+                              <input type="hidden" name="courseId" value="<%= course._id %>">
+                              <button type="submit" class="text-red-600 hover:text-red-800 text-xs ml-2">Remove</button>
+                            </form>
+                          </li>
+                        <% }) %>
+                      </ul>
+                    <% } else { %>
+                      <span class="text-gray-400 text-sm">No courses</span>
+                    <% } %>
+                    
+                    <!-- Add Course Form -->
+                    <form action="/admin/students/<%= student._id %>/add-course" method="POST" class="mt-2">
+                      <select name="courseId" class="text-sm border rounded px-2 py-1" required>
+                        <option value="">Add course...</option>
+                        <% courses.forEach(course => { %>
+                          <option value="<%= course._id %>"><%= course.title %></option>
+                        <% }) %>
+                      </select>
+                      <button type="submit" class="bg-blue-500 text-white px-2 py-1 rounded text-xs hover:bg-blue-600">Add</button>
+                    </form>
+                  </td>
+                  <td class="border p-3">
+                    <div class="flex flex-col space-y-2">
+                      <% if (!student.isApproved) { %>
+                        <form action="/admin/students/<%= student._id %>/approve" method="POST">
+                          <button type="submit" class="bg-green-500 text-white px-3 py-1 rounded text-sm hover:bg-green-600 w-full">Approve</button>
+                        </form>
+                      <% } %>
+                      
+                      <form action="/admin/students/<%= student._id %>/toggle-status" method="POST">
+                        <button type="submit" class="<%= student.isActive ? 'bg-orange-500 hover:bg-orange-600' : 'bg-blue-500 hover:bg-blue-600' %> text-white px-3 py-1 rounded text-sm w-full">
+                          <%= student.isActive ? 'Deactivate' : 'Activate' %>
+                        </button>
+                      </form>
+                      
+                      <form action="/admin/students/<%= student._id %>/delete" method="POST" onsubmit="return confirm('Are you sure you want to delete this student?');">
+                        <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600 w-full">Delete</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+
+  </main>
+
+</body>
+</html>

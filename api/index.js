@@ -46,7 +46,11 @@ const homeRouter = require("../routes/homeRouter")
 const profileRouter = require("../routes/studentProfile")
 const dashboardRouter = require("../routes/studentDashboard")
 const adminLogin = require("../routes/adminLogin")
-adminSignup = require("../routes/adminSignup")
+const adminSignup = require("../routes/adminSignup")
+const forgotPassword = require("../routes/forgotPassword")
+const resetPassword = require("../routes/resetPassword")
+const studentRegistration = require("../routes/studentRegistration")
+const studentManagement = require("../routes/studentManagement")
 
 app.use("/", adminRouter)
 app.use("/", mentorRouter)
@@ -55,6 +59,10 @@ app.use("/", profileRouter)
 app.use("/", dashboardRouter)
 app.use("/login-admin", adminLogin);
 app.use("/signup-admin", adminSignup);
+app.use("/forgot-password", forgotPassword);
+app.use("/reset-password", resetPassword);
+app.use("/register", studentRegistration);
+app.use("/admin", studentManagement);
 
 
 // Start server
